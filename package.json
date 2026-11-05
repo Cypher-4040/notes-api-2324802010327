@@ -1,0 +1,28 @@
+{
+  "name": "notes-api-2324802010327",
+  "version": "1.0.0",
+  "description": "Bài 1: Lập trình trên máy ảo đám mây",
+  "main": "src/server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cypher-4040/notes-api-2324802010327.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Cypher-4040/notes-api-2324802010327/issues"
+  },
+  "homepage": "https://github.com/Cypher-4040/notes-api-2324802010327#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

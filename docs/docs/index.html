@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo Bài 1 - Lập trình trên máy ảo đám mây</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; color: #333; background-color: #fcfcfc; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: #fff; }
+        th, td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+        th { background-color: #0366d6; color: white; }
+        h1, h2 { color: #0366d6; }
+        ul { background: #fff; padding: 20px 20px 20px 40px; border-radius: 5px; border: 1px solid #eee; }
+        li { margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <h1>Báo cáo Bài 1: Lập trình trên máy ảo đám mây</h1>
+    <p><strong>Họ tên:</strong> Hoàng Văn Phương | <strong>MSSV:</strong> 2324802010327 | <strong>Lớp:</strong> D23CNTT03</p>
+
+    <h2>1. Bảng so sánh Máy cá nhân và GitHub Codespaces</h2>
+    <table>
+        <tr>
+            <th>Tiêu chí</th>
+            <th>Máy cá nhân</th>
+            <th>Codespace (Đám mây)</th>
+        </tr>
+        <tr>
+            <td>Thời gian chuẩn bị môi trường</td>
+            <td>Mất nhiều thời gian cài đặt thủ công, dễ lỗi phiên bản</td>
+            <td>Dưới 2 phút nhờ sử dụng template tự động hóa</td>
+        </tr>
+        <tr>
+            <td>Số CPU, RAM</td>
+            <td>Tùy thuộc phần cứng vật lý máy tính cá nhân</td>
+            <td>Cấu hình chuẩn được cấp phát từ cụm cloud (Ví dụ: 2-4 cores, 4-8 GB RAM)</td>
+        </tr>
+        <tr>
+            <td>Hệ điều hành</td>
+            <td>Windows 11 / macOS</td>
+            <td>Linux (Ubuntu container)</td>
+        </tr>
+        <tr>
+            <td>Cách truy cập từ thiết bị khác</td>
+            <td>Phức tạp (Cần cấu hình IP LAN, Port Forwarding, tường lửa)</td>
+            <td>Đơn giản (Chuyển Port thành Public và mở qua giao thức HTTPS)</td>
+        </tr>
+        <tr>
+            <td>Chi phí, đo bằng gì</td>
+            <td>Đầu tư phần cứng ban đầu lớn + tiền điện tiêu thụ</td>
+            <td>Đo lường chính xác theo thời gian sử dụng thực tế (Core-hours)</td>
+        </tr>
+    </table>
+
+    <h2>2. Đối chiếu 5 đặc tính điện toán đám mây của NIST</h2>
+    <ul>
+        <li><strong>Tự phục vụ theo yêu cầu (On-demand self-service):</strong> Chủ động bấm nút khởi tạo môi trường Codespace ngay trên giao diện web mà không cần thông qua kỹ thuật viên.</li>
+        <li><strong>Truy cập mạng rộng (Broad network access):</strong> Dễ dàng truy cập ứng dụng API từ điện thoại thông minh hay bất kỳ thiết bị nào có kết nối Internet.</li>
+        <li><strong>Gộp tài nguyên (Resource pooling):</strong> Máy ảo Codespace được cấp phát động từ kho tài nguyên phần cứng tập trung của nhà cung cấp.</li>
+        <li><strong>Co giãn nhanh (Rapid elasticity):</strong> Linh hoạt thay đổi cấu hình phần cứng (nâng cấp/hạ cấp CPU, RAM) ngay lập tức khi khối lượng công việc thay đổi.</li>
+        <li><strong>Dịch vụ đo lường được (Measured service):</strong> Hệ thống tự động ghi nhận và theo dõi chính xác mức độ sử dụng tài nguyên qua trang quản lý Billing.</li>
+    </ul>
+</body>
+</html>
