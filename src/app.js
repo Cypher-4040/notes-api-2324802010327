@@ -1,13 +1,29 @@
 const express = require('express');
 const os = require('os');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
+
+const authRouter = require('./routes/auth');
 const notesRouter = require('./routes/notes');
 
+mongoose.set('sanitizeFilter', true);
+
 const app = express();
+app.set('trust proxy', 1);
+app.use(helmet());
+app.use(express.json({ limit: '100kb' }));
 
-// Middleware
-app.use(express.json());
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error: 'Quá nhiều yêu cầu. Vui lòng thử lại sau.'
+  }
+});
 
-// Routes
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
@@ -26,10 +42,6 @@ app.get('/', (req, res) => {
   });
 });
 
-// Notes API
-app.use('/api/notes', notesRouter);
-
-// Health check
 app.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
@@ -39,7 +51,9 @@ app.get('/health', (req, res) => {
   });
 });
 
-// 404 handler
+app.use('/auth', authLimiter, authRouter);
+app.use('/notes', notesRouter);
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -47,13 +61,21 @@ app.use((req, res) => {
   });
 });
 
-// Error handler
 app.use((err, req, res, next) => {
   console.error(err);
 
-  res.status(err.status || 500).json({
+  if (err instanceof require('multer').MulterError) {
+    return res.status(400).json({
+      success: false,
+      message: 'Lỗi upload file: ' + err.message
+    });
+  }
+
+  const status = err.status || err.statusCode || 500;
+
+  res.status(status).json({
     success: false,
-    message: err.status && err.status < 500
+    message: status < 500
       ? err.message
       : 'Internal Server Error'
   });
